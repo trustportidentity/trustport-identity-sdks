@@ -10,7 +10,7 @@ const user = (over = {}) => ({
   phone_verified: false, mfa_required: false, attributes: {}, source: 'local', created_at: '2026-10-01T10:00:00Z', updated_at: '2026-10-02T10:00:00.123456Z', ...over,
 }); // last_name, phone, locked_until, ... are omitted, as Go's omitempty does
 const apiKey = { id: '22222222-2222-4222-8222-222222222222', name: 'ci', key_prefix: 'sk_test_ab', key_type: 'secret', environment: 'staging', created_at: '2026-10-01T10:00:00Z', updated_at: '2026-10-01T10:00:00Z' };
-const app = { id: '33333333-3333-4333-8333-333333333333', name: 'ENGIS Portal', client_id: 'cid_1', is_default: false, redirect_uris: ['https://portal/cb'], created_at: '2026-10-01T10:00:00Z', updated_at: '2026-10-01T10:00:00Z' };
+const app = { id: '33333333-3333-4333-8333-333333333333', name: 'Acme Portal', client_id: 'cid_1', is_default: false, redirect_uris: ['https://portal/cb'], created_at: '2026-10-01T10:00:00Z', updated_at: '2026-10-01T10:00:00Z' };
 const inv = { id: '44444444-4444-4444-8444-444444444444', email: 'new@example.com', role_name: 'member', invited_by: U1, status: 'pending', expires_at: '2026-10-08T10:00:00Z', accepted_at: null, created_at: '2026-10-01T10:00:00Z' };
 
 const routes = [
@@ -23,14 +23,14 @@ const routes = [
   ['GET', /^\/api\/v1\/roles$/, 200, () => ({ data: [{ id: '66666666-6666-4666-8666-666666666666', name: 'admin', is_system: true, permissions: ['users:read'], created_at: '2026-10-01T10:00:00Z', updated_at: '2026-10-01T10:00:00Z' }] })],
   ['POST', /^\/api\/v1\/roles\/assign$/, 204, null],
   ['GET', /^\/api\/v1\/groups$/, 200, () => ({ data: [{ id: '77777777-7777-4777-8777-777777777777', name: 'staff', source: 'local', member_count: 3, created_at: '2026-10-01T10:00:00Z', updated_at: '2026-10-01T10:00:00Z' }] })],
-  ['GET', /^\/api\/v1\/organizations$/, 200, () => ({ data: [{ id: '88888888-8888-4888-8888-888888888888', name: 'ENGIS', domains: ['engis.en.gov.ng'], sso_active: false, directory_sync_active: false, created_at: '2026-10-01T10:00:00Z', updated_at: '2026-10-01T10:00:00Z' }] })],
+  ['GET', /^\/api\/v1\/organizations$/, 200, () => ({ data: [{ id: '88888888-8888-4888-8888-888888888888', name: 'Acme', domains: ['acme.com'], sso_active: false, directory_sync_active: false, created_at: '2026-10-01T10:00:00Z', updated_at: '2026-10-01T10:00:00Z' }] })],
   ['GET', /^\/api\/v1\/applications$/, 200, () => ({ data: [app] })],
   ['POST', /^\/api\/v1\/applications$/, 201, () => ({ data: { ...app, client_secret: 'shh-once' } })],
   ['POST', /^\/api\/v1\/api-keys$/, 201, () => ({ data: { ...apiKey, secret_key: 'sk_test_SECRET' } })],
   ['GET', /^\/api\/v1\/api-keys$/, 200, () => ({ data: [{ ...apiKey, last_used_at: '2026-10-05T00:00:00Z' }] })],
   ['GET', /^\/api\/v1\/invitations$/, 200, () => ({ data: [inv] })],
   ['POST', /^\/api\/v1\/invitations$/, 201, () => ({ data: inv })],
-  ['GET', /^\/api\/v1\/domains$/, 200, () => ({ data: [{ id: '99999999-9999-4999-8999-999999999999', domain: 'login.engis.en.gov.ng', verification_status: 'pending', txt_host: '_tp.login', txt_record: 'tp-verify=abc', cname_record: 'cname.trustportidentity.com', created_at: '2026-10-01T10:00:00Z' }] })],
+  ['GET', /^\/api\/v1\/domains$/, 200, () => ({ data: [{ id: '99999999-9999-4999-8999-999999999999', domain: 'login.acme.com', verification_status: 'pending', txt_host: '_tp.login', txt_record: 'tp-verify=abc', cname_record: 'cname.trustportidentity.com', created_at: '2026-10-01T10:00:00Z' }] })],
 ];
 
 export function start(port = 0) {
