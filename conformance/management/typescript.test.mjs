@@ -37,12 +37,12 @@ test('api keys, applications, invitations, roles, groups, orgs, domains deserial
   const key = (await new m.ApiKeysApi(config).createApiKey({ createApiKeyInput: { name: 'ci', keyType: 'secret', environment: 'staging' } })).data;
   assert.equal(key.secretKey, 'sk_test_SECRET');
   assert.equal((await new m.ApiKeysApi(config).listApiKeys()).data[0].secretKey, undefined);
-  assert.equal((await new m.ApplicationsApi(config).createApplication({ createApplicationInput: { name: 'ENGIS Portal', redirectUris: ['https://portal/cb'] } })).data.clientSecret, 'shh-once');
+  assert.equal((await new m.ApplicationsApi(config).createApplication({ createApplicationInput: { name: 'Acme Portal', redirectUris: ['https://portal/cb'] } })).data.clientSecret, 'shh-once');
   const inv = (await new m.InvitationsApi(config).listInvitations()).data[0];
   assert.equal(inv.acceptedAt, null); assert.equal(inv.status, 'pending');
   assert.equal((await new m.RolesApi(config).listRoles()).data[0].isSystem, true);
   await new m.RolesApi(config).assignRole({ assignRoleInput: { userId: U1, roleName: 'admin' } });
   assert.equal((await new m.GroupsApi(config).listGroups()).data[0].memberCount, 3);
-  assert.equal((await new m.OrganizationsApi(config).listOrganizations()).data[0].domains[0], 'engis.en.gov.ng');
+  assert.equal((await new m.OrganizationsApi(config).listOrganizations()).data[0].domains[0], 'acme.com');
   assert.equal((await new m.DomainsApi(config).listCustomDomains()).data[0].verificationStatus, 'pending');
 });
